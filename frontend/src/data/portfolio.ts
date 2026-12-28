@@ -1,6 +1,7 @@
 import profilePhoto from '@/assets/profile-img.jpg';
 import showxImg from '@/assets/showx-screenshot.png';
-import taskflowImg from '@/assets/taskflow-screenshot.png';
+import inferaImg from '@/assets/infera-screenshot.png';
+import mentorhubImg from '@/assets/mentorhub-screenshot.png';
 
 export interface SkillCategory {
   title: string;
@@ -26,6 +27,7 @@ export interface ExperienceItem {
   role: string;
   companyLine: string;
   responsibilities: string[];
+  certificateUrl?: string;
 }
 
 export interface EducationItem {
@@ -40,6 +42,7 @@ export interface CertificationItem {
   issuer: string;
   date?: string;
   credentialId?: string;
+  certificateUrl?: string;
 }
 
 export const PROFILE_DATA = {
@@ -110,6 +113,73 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: 'infera-ai',
+    slug: 'infera-ai',
+    title: 'Infera AI — Enterprise Knowledge Management Platform',
+    shortDescription:
+      'An AI-powered enterprise document intelligence platform with role-based admin & member portals and RAG-based Q&A.',
+    fullDescription:
+      'Developed the React-based admin frontend for an AI-powered enterprise knowledge management platform featuring role-based portals for administrators and organization members, integrated with RAG-based question answering and source-backed AI responses.',
+    cardTechStack: ['React.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'PostgreSQL', 'RAG'],
+    modalTechStack: [
+      'React.js',
+      'Vite',
+      'JavaScript',
+      'Tailwind CSS',
+      'Lucide React',
+      'Framer Motion',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'RAG',
+    ],
+    highlights: [
+      'Developed the React-based admin frontend featuring 2 role-based portals for administrators and organization members',
+      'Built admin interfaces covering 4 management areas: organization members, document management, folder organization, and access permissions',
+      'Implemented responsive and interactive UI components with React.js, JavaScript, Tailwind CSS, and Vite',
+      'Integrated role-based document access with RAG-based question answering and source-backed AI responses',
+      'Member Panel Live URL: https://member-panel.vercel.app/',
+    ],
+    liveUrl: 'https://infera-ai-plum.vercel.app/login',
+    githubUrl: 'https://github.com/Kumarrohit93/Infera-AI',
+    image: inferaImg,
+    caseStudyNote: 'Team Project — Admin Panel (infera-ai-plum.vercel.app) & Member Panel (member-panel.vercel.app).',
+  },
+  {
+    id: 'mentorhub',
+    slug: 'mentorhub',
+    title: 'MentorHub — AI-Assisted Student-Mentor Platform',
+    shortDescription:
+      'A full-stack mentorship platform with booking, real-time chat, feedback, and AI-generated learning roadmaps using the Gemini API.',
+    fullDescription:
+      'Built and deployed a full-stack mentorship platform covering authentication, mentor profiles, booking, real-time chat, feedback, and AI-generated learning roadmaps powered by the Gemini API.',
+    cardTechStack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'Gemini API'],
+    modalTechStack: [
+      'React.js',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.io',
+      'JWT',
+      'Google OAuth',
+      'Gemini API',
+      'Vercel',
+      'Render',
+    ],
+    highlights: [
+      'Built and deployed 6 core features: authentication, mentor profiles, booking, real-time chat, feedback, and AI-generated learning roadmaps (Gemini API)',
+      'Owned end-to-end backend development with RESTful APIs, MongoDB schemas, and Postman API validation',
+      'Role-based booking and availability system for students and mentors with conflict prevention and JWT-authenticated Socket.io chat',
+      'Implemented JWT and Google OAuth authentication with server-side role-based access control',
+      'Integrated rate limiting, input sanitization, and centralized validation; resolved production CORS and environment issues',
+    ],
+    liveUrl: 'https://mentorhub-connect.vercel.app/',
+    githubUrl: 'https://github.com/sr2219947-ctrl/mentorhub',
+    image: mentorhubImg,
+    caseStudyNote: 'Full-stack mentorship platform deployed on Vercel and Render.',
+  },
+  {
     id: 'showx',
     slug: 'showx',
     title: 'ShowX CinemaHub — Full-Stack Movie Ticket Booking Platform',
@@ -131,26 +201,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     liveUrl: 'https://showx-the-cinema-hub.vercel.app/',
     githubUrl: 'https://github.com/JIYA-SUKHIJA/showx-the-cinema-hub',
     image: showxImg,
-    caseStudyNote: 'Full case-study pages (/projects/showx, /projects/taskflow) belong in the next build.',
-  },
-  {
-    id: 'taskflow',
-    slug: 'taskflow',
-    title: 'To-Do Dashboard — Task Management Application',
-    shortDescription: 'A task management application for organising everyday work.',
-    fullDescription: 'A task management application for organising everyday work.',
-    cardTechStack: ['React.js', 'JavaScript', 'Tailwind CSS', 'HTML5'],
-    modalTechStack: ['React.js', 'JavaScript', 'Tailwind CSS', 'HTML5'],
-    highlights: [
-      'Create, update and delete tasks',
-      'Filter tasks',
-      'State management',
-      'LocalStorage persistence',
-    ],
-    liveUrl: 'https://taskflow-dashboard-ecru.vercel.app/',
-    githubUrl: 'https://github.com/JIYA-SUKHIJA/taskflow_dashboard',
-    image: taskflowImg,
-    caseStudyNote: 'Full case-study pages (/projects/showx, /projects/taskflow) belong in the next build.',
+    caseStudyNote: 'Full case-study pages (/projects/showx, /projects/infera-ai, /projects/mentorhub) belong in the next build.',
   },
 ];
 
@@ -166,6 +217,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       'Used Postman and Git/GitHub.',
       'Worked with deployment platforms including Netlify, Heroku and Render.',
     ],
+    certificateUrl: '/files/Codways_Internship_Certificate.pdf',
   },
 ];
 
@@ -189,33 +241,39 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     title: 'Smart India Hackathon (SIH) 2025',
     issuer: 'MoE Innovation Cell • Team ZeroIndex',
     date: 'Sep 2025',
+    certificateUrl: '/certificates/sih-2025.pdf',
   },
   {
     title: 'NexHack — National Level Hackathon',
     issuer: 'Geeta Technical Hub & SCSE',
     date: 'Nov 2025',
+    certificateUrl: '/certificates/nexhack-2025.pdf',
   },
   {
     title: 'Introduction to Generative AI',
     issuer: 'Google Cloud & Simplilearn',
     date: 'May 2026',
     credentialId: '10196734',
+    certificateUrl: '/certificates/google-cloud-genai.pdf',
   },
   {
-    title: 'Basics of Data Structures & Algorithms',
-    issuer: 'Simplilearn',
-    date: 'Dec 2025',
-    credentialId: '9554963',
+    title: 'Data Structures in C++',
+    issuer: 'Scaler Topics',
+    date: 'May 2026',
+    certificateUrl: '/certificates/data-structures-cpp.pdf',
   },
   {
-    title: 'Java Programming',
+    title: 'Docker Foundations Course',
     issuer: 'ScholarHat',
-    date: 'Dec 2025',
-    credentialId: 'FDRY121225',
+    date: 'Dec 2026',
+    credentialId: 'GBER021226',
+    certificateUrl: '/certificates/docker-foundations.pdf',
   },
   {
-    title: 'Introduction to Cybersecurity',
-    issuer: 'Cisco Networking Academy',
-    date: 'Oct 2025',
+    title: 'Red Hat Training: Getting Started with Linux Fundamentals (RH104)',
+    issuer: 'Red Hat',
+    date: 'Mar 2026',
+    credentialId: '361f25b2-d932-42a2-98b7-4a35c5e44159',
+    certificateUrl: '/certificates/redhat-linux-rh104.pdf',
   },
 ];

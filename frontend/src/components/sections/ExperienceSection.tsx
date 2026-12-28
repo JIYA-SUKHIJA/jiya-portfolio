@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import { Briefcase, ExternalLink } from 'lucide-react';
 import { EXPERIENCE_DATA } from '@/data/portfolio';
 import { SectionContainer } from '@/components/ui/SectionContainer';
 import { Card } from '@/components/ui/Card';
@@ -42,6 +42,20 @@ export function ExperienceSection() {
                   <li key={idx}>{item}</li>
                 ))}
               </ul>
+
+              {exp.certificateUrl && (
+                <div className="pt-2">
+                  <a
+                    href={exp.certificateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-lavender/70 border border-primary/25 text-xs font-semibold text-primary hover:bg-primary hover:text-white transition-all duration-200"
+                  >
+                    View Certificate
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </Card>
           </motion.div>
         ))}
