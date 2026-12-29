@@ -1,280 +1,248 @@
-import profilePhoto from '@/assets/profile-img.jpg';
-import showxImg from '@/assets/showx-screenshot.png';
-// TODO: Apne actual screenshot filenames yahan update kar lena
-import inferaImg from '@/assets/infera-screenshot.png';
-import mentorhubImg from '@/assets/mentorhub-screenshot.png';
+// src/components/sections/ProjectsSection.tsx
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ExternalLink, X, CheckCircle2 } from 'lucide-react';
+import { PROJECTS_DATA, type ProjectItem } from '@/data/portfolio';
+import { SectionContainer } from '@/components/ui/SectionContainer';
+import { Card } from '@/components/ui/Card';
 
-export interface SkillCategory {
-  title: string;
-  items: string[];
+function GitHubIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
 }
 
-export interface ProjectItem {
-  id: string;
-  slug: string;
-  title: string;
-  shortDescription: string;
-  fullDescription: string;
-  cardTechStack: string[];
-  modalTechStack: string[];
-  highlights: string[];
-  liveUrl: string;
-  githubUrl: string;
-  image: string;
-  caseStudyNote: string;
+function formatDisplayUrl(url: string) {
+  return url.replace(/^https?:\/\//, '');
 }
 
-export interface ExperienceItem {
-  role: string;
-  companyLine: string;
-  responsibilities: string[];
-  certificateUrl?: string;
+export function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  return (
+    <SectionContainer
+      id="projects"
+      eyebrow="Portfolio Showcase"
+      title="Featured Projects"
+      subtitle="Full-stack web applications engineered with clean architecture and responsive interfaces."
+      className="scroll-mt-20"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {PROJECTS_DATA.map((project, idx) => (
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: idx * 0.06 }}
+            className="h-full"
+          >
+            <Card className="h-full flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+              {/* Top Badges Row */}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="px-2.5 py-1 rounded-full bg-slate-900 text-white text-[10px] font-semibold tracking-wide">
+                  Full-Stack App
+                </span>
+                <span className="text-[11px] font-mono text-ink-muted">
+                  #{String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+
+              {/* Browser Mockup + Screenshot */}
+              <div className="rounded-xl overflow-hidden border border-border-subtle bg-slate-900 shadow-sm">
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-[#1e1b4b]">
+                  <div className="flex items-center gap-1 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                    <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                    <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                  </div>
+                  <span className="text-[10px] font-mono text-slate-200 truncate">
+                    {formatDisplayUrl(project.liveUrl)}
+                  </span>
+                </div>
+                <div className="aspect-video w-full overflow-hidden bg-lavender/30">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="mt-5 flex-1 flex flex-col">
+                <h3 className="text-base font-bold text-ink leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed">
+                  {project.shortDescription}
+                </p>
+
+                {/* Tech Stack Chips */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.cardTechStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded-md bg-lavender/75 text-ink border border-border-subtle text-[11px] font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Footer Actions */}
+                <div className="mt-auto pt-5">
+                  <div className="pt-4 border-t border-border-subtle flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="text-xs font-semibold text-ink hover:text-primary transition-colors text-left cursor-pointer"
+                    >
+                      Explore Project Details
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline transition-colors shrink-0 cursor-pointer"
+                    >
+                      Case Study
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Project Details Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-white border border-border-subtle shadow-2xl"
+            >
+              <div className="sticky top-0 z-10 flex items-start justify-between gap-4 p-5 border-b border-border-subtle bg-white">
+                <div>
+                  <h3 className="text-lg font-bold text-ink leading-snug">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-xs font-mono text-primary mt-1">
+                    {selectedProject.caseStudyNote}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close modal"
+                  className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-lavender/70 transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-5 space-y-5 bg-white">
+                <div className="rounded-xl overflow-hidden border border-border-subtle bg-slate-900 shadow-sm">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-[#1e1b4b]">
+                    <div className="flex items-center gap-1 shrink-0">
+                      <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-slate-400/60" />
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-200 truncate">
+                      {formatDisplayUrl(selectedProject.liveUrl)}
+                    </span>
+                  </div>
+                  <div className="aspect-video w-full overflow-hidden bg-lavender/30">
+                    <img
+                      src={selectedProject.image}
+                      alt={selectedProject.title}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-bold text-ink mb-1.5">Overview</h4>
+                  <p className="text-sm text-ink-muted leading-relaxed">
+                    {selectedProject.fullDescription}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-bold text-ink mb-2">Key Highlights</h4>
+                  <ul className="space-y-1.5">
+                    {selectedProject.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-sm text-ink-muted"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-bold text-ink mb-2">Tech Stack</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.modalTechStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md bg-lavender/75 text-ink border border-border-subtle text-xs font-mono"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-3 border-t border-border-subtle">
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+                  >
+                    Launch Live Demo
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-lavender/70 border border-primary/25 text-xs font-semibold text-primary hover:bg-primary hover:text-white transition-all duration-200"
+                  >
+                    <GitHubIcon className="w-3.5 h-3.5" />
+                    View Source Code
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </SectionContainer>
+  );
 }
-
-export interface EducationItem {
-  institution: string;
-  degree: string;
-  scoreAndYear: string;
-  location: string;
-}
-
-export interface CertificationItem {
-  title: string;
-  issuer: string;
-  date?: string;
-  credentialId?: string;
-  certificateUrl?: string;
-}
-
-export const PROFILE_DATA = {
-  name: 'Jiya Sukhija',
-  heroHeading: "Hi, I'm Jiya",
-  roles: [
-    'Full-Stack Developer',
-    'Software Developer',
-    'React & JavaScript Developer',
-  ],
-  heroSummary:
-    'MCA student building responsive, database-driven applications with the MERN stack.',
-  email: 'sukhijajiya1703@gmail.com',
-  github: 'https://github.com/JIYA-SUKHIJA',
-  linkedin: 'https://www.linkedin.com/in/jiya-sukhija-170603j/',
-  resumePath: '/files/Jiya_Sukhija_Resume.pdf',
-  profileImage: profilePhoto,
-};
-
-export const HERO_TECH_STRIP = [
-  { code: 'Re', name: 'React' },
-  { code: 'JS', name: 'JavaScript' },
-  { code: 'TS', name: 'TypeScript' },
-  { code: 'No', name: 'Node.js' },
-  { code: 'Ex', name: 'Express' },
-  { code: 'Mo', name: 'MongoDB' },
-  { code: 'My', name: 'MySQL' },
-  { code: 'Gi', name: 'Git' },
-];
-
-export const ABOUT_DATA = {
-  paragraphs: [
-    'Jiya is an MCA student and Full-Stack Developer focused on MERN stack development and responsive, database-driven applications. Her technical focus includes React.js, JavaScript, TypeScript, Node.js, Express.js, REST APIs, MongoDB, MySQL, JWT authentication, Google OAuth, role-based access control and payment workflows.',
-    'She has academic knowledge of Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems and Computer Networks.',
-  ],
-};
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: 'Programming languages',
-    items: ['C', 'C++', 'Java', 'JavaScript (ES6+)', 'TypeScript', 'SQL'],
-  },
-  {
-    title: 'Frontend',
-    items: ['React.js', 'React Native', 'Next.js', 'Tailwind CSS', 'Redux', 'Redux Toolkit', 'Framer Motion'],
-  },
-  {
-    title: 'Backend',
-    items: ['Node.js', 'Express.js', 'RESTful APIs', 'Socket.io', 'JWT Authentication', 'bcrypt', 'Google OAuth', 'Mongoose'],
-  },
-  {
-    title: 'Databases',
-    items: ['MongoDB', 'MongoDB Atlas', 'MySQL'],
-  },
-  {
-    title: 'Developer tools',
-    items: ['Git', 'GitHub', 'Postman', 'VS Code'],
-  },
-  {
-    title: 'Deployment',
-    items: ['Vercel', 'Render'],
-  },
-  {
-    title: 'Core computer science',
-    items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
-  },
-];
-
-export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'infera-ai',
-    slug: 'infera-ai',
-    title: 'Infera AI — Enterprise Knowledge Management Platform',
-    shortDescription:
-      'An AI-powered enterprise document intelligence platform with role-based admin & member portals and RAG-based Q&A.',
-    fullDescription:
-      'Developed the React-based admin frontend for an AI-powered enterprise knowledge management platform featuring role-based portals for administrators and organization members, integrated with RAG-based question answering and source-backed AI responses.',
-    cardTechStack: ['React.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'PostgreSQL', 'RAG'],
-    modalTechStack: [
-      'React.js',
-      'Vite',
-      'JavaScript',
-      'Tailwind CSS',
-      'Lucide React',
-      'Framer Motion',
-      'Node.js',
-      'Express.js',
-      'PostgreSQL',
-      'RAG',
-    ],
-    highlights: [
-      'Developed the React-based admin frontend featuring 2 role-based portals for administrators and organization members',
-      'Built admin interfaces covering 4 management areas: organization members, document management, folder organization, and access permissions',
-      'Implemented responsive and interactive UI components with React.js, JavaScript, Tailwind CSS, and Vite',
-      'Integrated role-based document access with RAG-based question answering and source-backed AI responses',
-      'Member Panel Live URL: https://member-panel.vercel.app/',
-    ],
-    liveUrl: 'https://infera-ai-plum.vercel.app/login',
-    githubUrl: 'https://github.com/Kumarrohit93/Infera-AI',
-    image: inferaImg,
-    caseStudyNote: 'Team Project — Admin Panel (infera-ai-plum.vercel.app) & Member Panel (member-panel.vercel.app).',
-  },
-  {
-    id: 'mentorhub',
-    slug: 'mentorhub',
-    title: 'MentorHub — AI-Assisted Student-Mentor Platform',
-    shortDescription:
-      'A full-stack mentorship platform with booking, real-time chat, feedback, and AI-generated learning roadmaps using the Gemini API.',
-    fullDescription:
-      'Built and deployed a full-stack mentorship platform covering authentication, mentor profiles, booking, real-time chat, feedback, and AI-generated learning roadmaps powered by the Gemini API.',
-    cardTechStack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'Gemini API'],
-    modalTechStack: [
-      'React.js',
-      'Tailwind CSS',
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'Socket.io',
-      'JWT',
-      'Google OAuth',
-      'Gemini API',
-      'Vercel',
-      'Render',
-    ],
-    highlights: [
-      'Built and deployed 6 core features: authentication, mentor profiles, booking, real-time chat, feedback, and AI-generated learning roadmaps (Gemini API)',
-      'Owned end-to-end backend development with RESTful APIs, MongoDB schemas, and Postman API validation',
-      'Role-based booking and availability system for students and mentors with conflict prevention and JWT-authenticated Socket.io chat',
-      'Implemented JWT and Google OAuth authentication with server-side role-based access control',
-      'Integrated rate limiting, input sanitization, and centralized validation; resolved production CORS and environment issues',
-    ],
-    liveUrl: 'https://mentorhub-connect.vercel.app/',
-    githubUrl: 'https://github.com/sr2219947-ctrl/mentorhub',
-    image: mentorhubImg,
-    caseStudyNote: 'Full-stack mentorship platform deployed on Vercel and Render.',
-  },
-  {
-    id: 'showx',
-    slug: 'showx',
-    title: 'ShowX CinemaHub — Full-Stack Movie Ticket Booking Platform',
-    shortDescription:
-      'A full-stack MERN movie ticket booking platform covering movies, theatres, shows, bookings, payments and user management.',
-    fullDescription:
-      'A full-stack MERN movie ticket booking platform covering movies, theatres, shows, bookings, payments and user management.',
-    cardTechStack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose'],
-    modalTechStack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Mongoose'],
-    highlights: [
-      '20+ screens/modules and 60+ reusable React components',
-      '25+ REST APIs',
-      'Seat locking and booking conflict prevention',
-      'Razorpay payments with HMAC-SHA256 verification',
-      'Role-Based Access Control and admin dashboard',
-      'PDF ticket generation',
-      'Deployed on Vercel and Render',
-    ],
-    liveUrl: 'https://showx-the-cinema-hub.vercel.app/',
-    githubUrl: 'https://github.com/JIYA-SUKHIJA/showx-the-cinema-hub',
-    image: showxImg,
-    caseStudyNote: 'Full case-study pages (/projects/showx, /projects/infera-ai, /projects/mentorhub) belong in the next build.',
-  },
-];
-
-export const EXPERIENCE_DATA: ExperienceItem[] = [
-  {
-    role: 'Full-Stack Trainee Intern',
-    companyLine: 'Codways Technologies LLP, Noida, India • June 1 – July 15, 2026 (45 days)',
-    responsibilities: [
-      'Worked with 15+ technologies and tools.',
-      'Built responsive interfaces and single-page applications with HTML5, CSS3, Bootstrap, JavaScript and React.',
-      'Developed backend REST APIs with Node.js and Express.',
-      'Worked with MongoDB and MySQL.',
-      'Used Postman and Git/GitHub.',
-      'Worked with deployment platforms including Netlify, Heroku and Render.',
-    ],
-    certificateUrl: '/files/Codways_Internship_Certificate.pdf',
-  },
-];
-
-export const EDUCATION_DATA: EducationItem[] = [
-  {
-    institution: 'Geeta University',
-    degree: 'Master of Computer Applications (MCA)',
-    scoreAndYear: 'CGPA 8.9 • 2025–2027 (Expected)',
-    location: 'Panipat, Haryana',
-  },
-  {
-    institution: 'DAV PG College',
-    degree: 'Bachelor of Computer Applications (BCA)',
-    scoreAndYear: 'CGPA 7.9 • 2022–2025',
-    location: 'Karnal, Haryana',
-  },
-];
-
-export const CERTIFICATIONS_DATA: CertificationItem[] = [
-  {
-    title: 'Smart India Hackathon (SIH) 2025',
-    issuer: 'MoE Innovation Cell • Team ZeroIndex',
-    date: 'Sep 2025',
-    certificateUrl: '/files/certificates/sih-2025.pdf',
-  },
-  {
-    title: 'NexHack — National Level Hackathon',
-    issuer: 'Geeta Technical Hub & SCSE',
-    date: 'Nov 2025',
-    certificateUrl: '/files/certificates/nexhack-2025.pdf',
-  },
-  {
-    title: 'Introduction to Generative AI',
-    issuer: 'Google Cloud & Simplilearn',
-    date: 'May 2026',
-    credentialId: '10196734',
-    certificateUrl: '/files/certificates/google-cloud-genai.pdf',
-  },
-  {
-    title: 'Data Structures in C++',
-    issuer: 'Scaler Topics',
-    date: 'May 2026',
-    certificateUrl: 'https://moonshot.scaler.com/s/sl/aqefbA5AKR',
-  },
-  {
-    title: 'Docker Foundations Course',
-    issuer: 'ScholarHat',
-    date: 'Dec 2026',
-    credentialId: 'GBER021226',
-    certificateUrl: '/files/certificates/docker-foundations.pdf',
-  },
-  {
-    title: 'Red Hat Training: Getting Started with Linux Fundamentals (RH104)',
-    issuer: 'Red Hat',
-    date: 'Mar 2026',
-    credentialId: '361f25b2-d932-42a2-98b7-4a35c5e44159',
-    certificateUrl: 'https://www.credly.com/badges/361f25b2-d932-42a2-98b7-4a35c5e44159',
-  },
-];
